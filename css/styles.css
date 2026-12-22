@@ -382,10 +382,11 @@ nav.side a.talk.active {
 }
 
 /* ==========================================================================
-   BUTTONS (Rounded, Smooth Fill-Sweep Hover, Zero Underlines)
+   BUTTONS (Rounded, Liquid Fill-Sweep Hover Animation)
    ========================================================================== */
 .btn,
 .pill-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -394,17 +395,36 @@ nav.side a.talk.active {
   font-family: var(--body);
   font-size: 0.94rem;
   font-weight: 500;
-  padding: 11px 22px;
+  padding: 11px 24px;
   border-radius: 999px;
   border: 1px solid currentColor;
   background: transparent;
   cursor: pointer;
-  transition: background-color 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.24s var(--ease);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.36s var(--ease), border-color 0.36s var(--ease),
+              transform 0.28s var(--ease), box-shadow 0.32s var(--ease);
+}
+
+.btn::before,
+.pill-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-101%);
+  transition: transform 0.42s var(--ease);
+  z-index: -1;
 }
 
 .btn:hover,
 .pill-link:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(46, 30, 21, 0.16);
+}
+
+.btn:hover::before,
+.pill-link:hover::before {
+  transform: translateX(0);
 }
 
 .btn.solid {
@@ -413,14 +433,22 @@ nav.side a.talk.active {
   color: var(--on-earth);
 }
 
+.btn.solid::before {
+  background-color: var(--amber);
+}
+
 .btn.solid:hover {
-  background-color: var(--earth-2);
-  border-color: var(--earth-2);
+  border-color: var(--amber);
+  color: var(--on-earth);
+}
+
+.btn.outline::before,
+.pill-link::before {
+  background-color: var(--earth);
 }
 
 .btn.outline:hover,
 .pill-link:hover {
-  background-color: var(--earth);
   border-color: var(--earth);
   color: var(--on-earth);
 }
@@ -432,9 +460,13 @@ nav.side a.talk.active {
   color: #2A1809;
 }
 
+.band .btn.solid::before,
+.hero .btn.solid::before {
+  background-color: var(--on-earth);
+}
+
 .band .btn.solid:hover,
 .hero .btn.solid:hover {
-  background-color: var(--on-earth);
   border-color: var(--on-earth);
   color: var(--earth-deep);
 }
@@ -445,11 +477,77 @@ nav.side a.talk.active {
   color: var(--on-earth);
 }
 
+.band .btn.outline::before,
+.hero .btn.outline::before {
+  background-color: var(--on-earth);
+}
+
 .band .btn.outline:hover,
 .hero .btn.outline:hover {
-  background-color: var(--on-earth);
   border-color: var(--on-earth);
   color: var(--earth-deep);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL & MOTION CHOREOGRAPHY
+   ========================================================================== */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .inner > * {
+  animation: heroRise 0.9s var(--ease) both;
+}
+.hero .inner > *:nth-child(2) { animation-delay: 0.1s; }
+.hero .inner > *:nth-child(3) { animation-delay: 0.2s; }
+.hero .inner > *:nth-child(4) { animation-delay: 0.3s; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+.r {
+  transition: padding-left 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+a.r:hover {
+  padding-left: 10px;
+}
+
+.card, .part {
+  transition: transform 0.35s var(--ease);
+}
+
+a.card:hover, a.part:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .hero .inner > * {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
 }
 
 .cta {

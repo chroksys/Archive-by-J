@@ -213,6 +213,38 @@
     });
   }
 
+  function initScrollReveals() {
+    const targets = document.querySelectorAll(
+      ".intro, .head-row, .part, .quote-row, .pillars > div, .card, .r, .proof > *, .two > *, .part-head, .gallery figure, .inline-player, .next, .pagehead, .offer > div, .contact-form"
+    );
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+    );
+
+    targets.forEach((el, idx) => {
+      if (!el.classList.contains("reveal")) {
+        el.classList.add("reveal");
+        const stagger = idx % 4;
+        if (stagger > 0) el.classList.add(`reveal-delay-${stagger}`);
+      }
+      observer.observe(el);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", async () => {
     if (window.ARCHIVE_READY) await window.ARCHIVE_READY;
     initHeader();
@@ -221,5 +253,6 @@
     initJournalRows();
     initModals();
     initContactForm();
+    initScrollReveals();
   });
 })();
