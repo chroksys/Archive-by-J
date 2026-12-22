@@ -1,415 +1,351 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archive by J — Joyce Nalubega</title>
-  <meta name="description"
-    content="Archive by J — A visual map of the human consciousness experiencing earth through Joyce Nalubega. Destinations, visual archive, notes, and Conversations with J podcast." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Archived by J — Joyce Nalubega</title>
+  <meta name="description" content="Archived by J is a collection of stories and experiences stored in one place, told as a film, an essay magazine, a set of photographs and a conversation." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-
 <body>
-  <!-- Floating Pill Navigation -->
-  <header class="site-header is-transparent">
-    <div class="nav-inner">
-      <a href="index.html" class="brand-mark">
-        Archive by J
-      </a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="about.html">About Me</a></li>
-          <li><a href="destinations.html">Destinations</a></li>
-          <li><a href="archive.html">Magazines</a></li>
-          <li><a href="journal.html">Journal &amp; Podcast</a></li>
-        </ul>
+  <!-- Centered Wordmark Header (Claude Prototype Layout) -->
+  <header class="site" id="siteHeader">
+    <div class="wrap">
+      <nav class="side left" aria-label="Main">
+        <a href="archive.html">Archives</a>
+        <a href="conversations.html">Conversations with J</a>
       </nav>
-      <a href="https://wa.me/256704109969" target="_blank" rel="noopener" class="nav-listen-btn">
-        Reach Out <span class="btn-arrow">›</span>
-      </a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="brand" href="index.html">Archived by J</a>
+      <nav class="side right" aria-label="More">
+        <a href="about.html">About</a>
+        <a class="talk" href="contact.html">Work with me</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteHeader">Menu</button>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <ul class="mobile-nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About Me</a></li>
-      <li><a href="destinations.html">Destinations</a></li>
-      <li><a href="archive.html">Magazines</a></li>
-      <li><a href="journal.html">Journal &amp; Podcast</a></li>
-    </ul>
-    <div style="display:flex; flex-direction:column; gap:0.85rem; align-items:flex-start;">
-      <a href="mailto:j.jnalubega1@gmail.com"
-        style="color:var(--cream-50); font-size:1.05rem;">j.jnalubega1@gmail.com</a>
-      <a href="https://wa.me/256704109969" target="_blank" rel="noopener" class="btn-on-dark" style="width:100%;">
-        WhatsApp Me <span class="btn-arrow">›</span>
-      </a>
-    </div>
-  </div>
+  <main>
+    <!-- 1. FULL-BLEED CINEMATIC VIDEO HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-poster" src="assets/hero-poster.jpg" alt="" fetchpriority="high" />
+        <iframe
+          id="hero-yt-player"
+          class="hero-iframe"
+          src="https://www.youtube.com/embed/Uu1Uygn7FRI?autoplay=1&mute=1&loop=1&playlist=Uu1Uygn7FRI&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1"
+          title="Before the sun sets over the bay — Avocado Bay Retreat"
+          allow="autoplay; encrypted-media"
+          tabindex="-1">
+        </iframe>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-  <!-- Full-Viewport Cinematic Hero with Avocado Bay Retreat Video Background -->
-  <section class="hero-video-section">
-    <div class="hero-video-bg" aria-hidden="true">
-      <img class="hero-video-poster" src="assets/hero-poster.jpg" alt="" fetchpriority="high" />
-      <iframe id="hero-yt-player" class="hero-video-iframe"
-        src="https://www.youtube.com/embed/Uu1Uygn7FRI?autoplay=1&mute=1&loop=1&playlist=Uu1Uygn7FRI&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1"
-        title="Before the sun sets over the bay — Avocado Bay Retreat" allow="autoplay; encrypted-media" tabindex="-1">
-      </iframe>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap inner">
+        <p class="kicker">Films · Essays · Photographs · Conversations</p>
+        <h1>The world is a canvas for us to paint our discoveries.</h1>
+        <p class="desc">
+          Archived by J is a collection of stories and experiences stored in one place, told as a film, an essay magazine, a set of photographs and a conversation.
+        </p>
+        <div class="row">
+          <a class="btn solid" href="guest.html">Enter the current archive</a>
+          <a class="btn outline" href="contact.html">Work with me</a>
+        </div>
+      </div>
+    </section>
 
-    <div class="hero-content">
-      <div class="container">
-        <div class="hero-grid">
+    <!-- 2. INTRO STATEMENT -->
+    <section class="block">
+      <div class="wrap intro">
+        <p class="kicker">How the archive works</p>
+        <div>
+          <p class="statement">
+            Each archive is one journey told four ways. Together they keep a place, and what it showed us, for whoever comes next.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED ARCHIVE SCENE (To the Guest After Me) -->
+    <section class="hero short">
+      <div class="hero-bg" aria-hidden="true">
+        <img
+          class="hero-poster"
+          src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1400&q=80"
+          alt="Terraced hills above Lake Bunyonyi"
+          loading="lazy" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap inner">
+        <p class="kicker">Lake Bunyonyi and Kisoro, Uganda · November 2026</p>
+        <h2>To the Guest After Me</h2>
+        <p class="question">What does it mean to experience a place without owning it?</p>
+        <div class="row">
+          <a class="btn solid" href="guest.html">Open the archive</a>
+          <span class="soft" style="font-style:italic;">In production</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ONE PLACE, FOUR WAYS -->
+    <section class="block">
+      <div class="wrap">
+        <div class="head-row">
+          <p class="kicker">One place, four ways</p>
+          <h2 class="sec">What you’ll find in every archive</h2>
+        </div>
+        <div class="four-scroll">
+          <div class="four">
+            <a class="part" href="guest.html#part-film">
+              <figure class="plate" style="--r:3/4">
+                <img src="assets/hero-poster.jpg" alt="Travel film still" loading="lazy" />
+              </figure>
+              <span class="numeral">I</span>
+              <h3>Travel film</h3>
+              <p>A narrated short film that follows the journey from arrival to departure.</p>
+            </a>
+
+            <a class="part" href="guest.html#part-magazine">
+              <figure class="plate" style="--r:3/4">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="The printed feature magazine spread" loading="lazy" />
+              </figure>
+              <span class="numeral">II</span>
+              <h3>The printed feature.</h3>
+              <p>Essays and field notes, laid out with the photographs like a printed feature.</p>
+            </a>
+
+            <a class="part" href="guest.html#part-photographs">
+              <figure class="plate" style="--r:3/4">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="The stills that matter" loading="lazy" />
+              </figure>
+              <span class="numeral">III</span>
+              <h3>The stills that matter</h3>
+              <p>A sequenced, captioned collection of people, rooms, water and light.</p>
+            </a>
+
+            <a class="part" href="guest.html#part-conversation">
+              <figure class="plate" style="--r:3/4">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5f/ac/8c/5fac8c43-e6a9-d043-e935-d6981925f27a/mza_7421221927976956458.jpeg/600x600bb.jpg" alt="Conversations with J podcast" loading="lazy" />
+              </figure>
+              <span class="numeral">IV</span>
+              <h3>Podcast conversation</h3>
+              <p>A Conversations with J podcast episode recorded on the road, with the sounds of the place.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PHILOSOPHY BAND (Discovery / Connection / Reflection) -->
+    <section class="block band">
+      <div class="wrap">
+        <div class="quote-row">
+          <p class="bigquote">
+            I don’t document the world because it’s beautiful. I document it because it reveals something about being human.
+          </p>
           <div>
-            <h1 class="display-xl hero-title">
-              Earth through<br /><em>my eyes.</em>
-            </h1>
+            <p class="kicker">How every archive is built</p>
+            <div class="pillars">
+              <div>
+                <h3>Discovery</h3>
+                <p>What can we learn about this place, its people, its history and its way of life?</p>
+              </div>
+              <div>
+                <h3>Connection</h3>
+                <p>How do people relate to each other and to the places they live in?</p>
+              </div>
+              <div>
+                <h3>Reflection</h3>
+                <p>What does the journey reveal about identity, memory and belonging?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE ARCHIVES (Places kept so far) -->
+    <section class="block">
+      <div class="wrap">
+        <div class="head-row">
+          <p class="kicker">The archives</p>
+          <h2 class="sec">Places kept so far</h2>
+        </div>
+        <div class="cards">
+          <a class="card" href="guest.html">
+            <figure class="plate">
+              <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Lake Bunyonyi and Kisoro" loading="lazy" />
+            </figure>
+            <span class="soft" style="font-size:0.9rem;">Lake Bunyonyi and Kisoro, Uganda</span>
+            <h3>To the Guest After Me</h3>
+            <p>On being a guest in a place, and what we leave for whoever comes next.</p>
+          </a>
+
+          <a class="card" href="archive.html">
+            <figure class="plate">
+              <img src="https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=900&q=80" alt="Zanzibar, Tanzania" loading="lazy" />
+            </figure>
+            <span class="soft" style="font-size:0.9rem;">Zanzibar, Tanzania</span>
+            <h3>Becoming</h3>
+            <p>The art of unlearning and relearning self.</p>
+          </a>
+
+          <a class="card" href="#" data-youtube-id="Uu1Uygn7FRI" data-youtube-title="Something about the water — Avocado Bay Private Retreat">
+            <figure class="plate">
+              <img src="assets/hero-poster.jpg" alt="Avocado Bay Private Retreat" loading="lazy" />
+            </figure>
+            <span class="soft" style="font-size:0.9rem;">Avocado Bay Private Retreat</span>
+            <h3>Something about the water</h3>
+            <p>The places we call home.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONVERSATIONS WITH J BAND -->
+    <section class="block band">
+      <div class="wrap">
+        <div class="quote-row" style="align-items:start;">
+          <div>
+            <p class="kicker">The podcast · @conversations_with_j</p>
+            <h2 class="sec" style="margin-top:12px;">Conversations <em class="accent">with J</em></h2>
+            <p class="lede soft" style="margin-top:18px;">
+              Conversations with J is where we talk. Archived by J is where it’s kept.
+            </p>
+            <div class="cta">
+              <a class="btn solid" href="conversations.html">Listen to the episodes</a>
+              <a class="btn outline" href="https://www.instagram.com/conversations_with_j" target="_blank" rel="noopener">Follow @conversations_with_j</a>
+            </div>
           </div>
 
-          <div class="hero-aside">
-            <p>
-              This archive is a visual map of the human consciousness experiencing earth through Joyce Nalubega —
-              places, quiet moments, essays, and recorded conversations.
-            </p>
-            <div class="hero-actions">
-              <a href="destinations.html" class="btn-on-dark">Explore Destinations</a>
-              <button type="button" class="btn-outline-dark" data-play-episode="1000678605735">
-                Listen to Podcast ▸
+          <div class="rows">
+            <div class="r">
+              <span class="meta">Travel podcast</span>
+              <div>
+                <h3>Zanzibar at 25</h3>
+                <p class="meta">Solo 25th birthday journey</p>
+              </div>
+              <button type="button" class="play-circle-sm" data-play-episode="1000738782587" aria-label="Play Zanzibar at 25">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.4L13.6 8 4 13.6V2.4z"/></svg>
               </button>
             </div>
-          </div>
-        </div>
-
-        <div class="hero-film-meta">
-          <span class="hero-film-status">
-            <span class="blink-mark" aria-hidden="true"></span>
-            Now playing · Avocado Bay Retreat — Before the sun sets over the bay
-          </span>
-          <button type="button" class="hero-film-trigger" data-youtube-id="Uu1Uygn7FRI"
-            data-youtube-title="Avocado Bay Retreat — Before the sun sets over the bay">
-            Watch Full Film With Sound <span class="btn-arrow">›</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sculpted Curve Divider: Espresso Hero -> Light Parchment -->
-  <div class="section-wave" style="background-color:var(--espresso-950);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#F4EAE1" d="M0,48 C360,0 1080,72 1440,22 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <!-- Editorial Statement -->
-  <section class="section band-light">
-    <div class="container">
-      <div class="statement-grid">
-        <div>
-          <p style="font-size:0.96rem; color:var(--ink-muted);">
-            Uganda, Kenya, Tanzania &amp; the interior landscape.
-          </p>
-        </div>
-        <div>
-          <blockquote class="statement-quote">
-            “The more I searched, the more I understood that I am not one thing, one place does not define me, and I’m
-            many versions living in one, all at once.”
-          </blockquote>
-          <p class="statement-sub">
-            So I set out in a new pursuit — discovering not another, but all the other parts and forms of me. Every
-            photograph, destination note, essay, and podcast episode collected here belongs to that ongoing record.
-          </p>
-          <div style="margin-top:2rem;">
-            <a href="about.html" class="editorial-link">Read Why Archived by Joyce <span class="btn-arrow">›</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sculpted Curve Divider: Light Parchment -> Warm Surface -->
-  <div class="section-wave" style="background-color:var(--bg-page);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#ECDDD0" d="M0,20 C420,76 1020,0 1440,52 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <!-- Destinations Editorial Preview -->
-  <section class="section band-warm">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header-copy">
-          <h2 class="display-lg">Destinations</h2>
-        </div>
-        <a href="destinations.html" class="editorial-link">View All Destinations <span class="btn-arrow">›</span></a>
-      </div>
-
-      <div class="country-trio">
-        <article class="destination-card">
-          <a href="destinations.html#uganda" class="destination-media">
-            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80"
-              alt="Uganda forests and hills" loading="lazy" />
-          </a>
-          <h3>Uganda</h3>
-          <p>
-            From the ancient canopy of Bwindi and the waterfalls of Mbale to Kapchorwa, Murchison Falls, and Avocado Bay
-            Retreat — the Pearl of Africa through my eyes.
-          </p>
-          <a href="destinations.html#uganda" class="editorial-link">Read Uganda Notes <span
-              class="btn-arrow">›</span></a>
-        </article>
-
-        <article class="destination-card">
-          <a href="destinations.html#kenya" class="destination-media">
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
-              alt="Kenya coastal shoreline" loading="lazy" />
-          </a>
-          <h3>Kenya</h3>
-          <p>
-            A gift that keeps on giving — from Nairobi’s skyline to the finest hospitality of Diani and barefoot nights
-            dancing in the soothing sand of Malindi.
-          </p>
-          <a href="destinations.html#kenya" class="editorial-link">Read Kenya Notes <span class="btn-arrow">›</span></a>
-        </article>
-
-        <article class="destination-card">
-          <a href="destinations.html#tanzania" class="destination-media">
-            <img src="https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=900&q=80"
-              alt="Zanzibar ocean waters" loading="lazy" />
-          </a>
-          <h3>Tanzania</h3>
-          <p>
-            That quiet sibling who waits for you to listen. Brightest blues, sunset oranges, whitest sands, and a 25th
-            birthday memory etched onto my skin in Zanzibar.
-          </p>
-          <a href="destinations.html#tanzania" class="editorial-link">Read Zanzibar Notes <span
-              class="btn-arrow">›</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sculpted Curve Divider: Warm Surface -> Deep Espresso Podcast Band -->
-  <div class="section-wave" style="background-color:var(--bg-surface);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#2B1C15" d="M0,56 C380,8 1060,68 1440,14 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <!-- Conversations with J — Direct Podcast Player Section -->
-  <section class="section band-espresso on-dark" id="podcast">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header-copy">
-          <h2 class="display-lg" style="color:var(--cream-50);">Conversations with J</h2>
-        </div>
-        <a href="journal.html#podcast-studio" class="editorial-link">All Episodes <span class="btn-arrow">›</span></a>
-      </div>
-
-      <div class="podcast-feature-grid">
-        <div class="podcast-cover-box">
-          <img class="podcast-cover-img"
-            src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5f/ac/8c/5fac8c43-e6a9-d043-e935-d6981925f27a/mza_7421221927976956458.jpeg/600x600bb.jpg"
-            alt="Conversations with J Podcast Cover" />
-          <div class="podcast-cover-meta">
-            <h3>Press play directly from the archive.</h3>
-            <p>
-              Introspective dispatches on travel, becoming, East African life, and learning to stay present for the good
-              things.
-            </p>
-            <div class="podcast-platforms">
-              <a href="https://podcasts.apple.com/ug/podcast/conversations-with-j/id1732992063" target="_blank"
-                rel="noopener" class="editorial-link">Apple Podcasts <span class="btn-arrow">›</span></a>
-              <a href="https://afripods.com/podcast/conversations-with-j" target="_blank" rel="noopener"
-                class="editorial-link">Afripods <span class="btn-arrow">›</span></a>
-              <a href="https://youtube.com/@joycenalubega3482?si=bUtZfcHJkT7BmYkL" target="_blank" rel="noopener"
-                class="editorial-link">YouTube <span class="btn-arrow">›</span></a>
+            <div class="r">
+              <span class="meta">Travel podcast</span>
+              <div>
+                <h3>On touring UG</h3>
+                <p class="meta">Advocating for more Ugandans to experience Uganda</p>
+              </div>
+              <button type="button" class="play-circle-sm" data-play-episode="1000678605735" aria-label="Play On touring UG">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.4L13.6 8 4 13.6V2.4z"/></svg>
+              </button>
             </div>
+            <a class="r" href="guest.html#part-conversation">
+              <span class="meta">In production</span>
+              <div>
+                <h3>To the Guest After Me</h3>
+                <p class="meta">The conversation from Bunyonyi</p>
+              </div>
+              <span class="meta">Preview</span>
+            </a>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- 8. QUIET RECOGNITION & PROOF -->
+    <section class="block">
+      <div class="wrap">
+        <div class="proof">
+          <div>
+            <p class="kicker">Recognition</p>
+            <h3>Top six, Uganda Uncovered travel writing competition, 2023</h3>
+          </div>
+          <blockquote>
+            <p>“Thankyou for taking me back home despite me not visiting the actual space. Keep up with the story telling.”</p>
+            <cite>Mark Mafumbo · YouTube viewer</cite>
+          </blockquote>
+          <blockquote>
+            <p>“The scenes and sound are breathtaking. I love the edits. Keep up the good work”</p>
+            <cite>Timothy Akolamazima · YouTube viewer</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. WORK WITH ME -->
+    <section class="block alt">
+      <div class="wrap two">
         <div>
-          <div class="episode-list" data-episode-list="featured"></div>
+          <p class="kicker">Work with me</p>
+          <h2 class="sec" style="margin-top:10px;">For places that want to be remembered well</h2>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sculpted Curve Divider: Deep Espresso -> Light Parchment -->
-  <div class="section-wave" style="background-color:var(--espresso-900);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#F4EAE1" d="M0,18 C480,74 960,4 1440,48 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <!-- Selected Journal & Notes -->
-  <section class="section band-light">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header-copy">
-          <h2 class="display-lg">Notes &amp; Essays</h2>
-        </div>
-        <a href="journal.html#notes" class="editorial-link">Open Full Journal <span class="btn-arrow">›</span></a>
-      </div>
-
-      <div class="notes-grid" data-notes-list="2"></div>
-    </div>
-  </section>
-
-  <!-- Sculpted Curve Divider: Light Parchment -> Deep Warm Parchment -->
-  <div class="section-wave" style="background-color:var(--bg-page);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#E4D4C5" d="M0,50 C360,4 1080,68 1440,18 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <!-- Visual Archive 9-Category Index -->
-  <section class="section band-deep-warm">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header-copy">
-          <h2 class="display-lg">Nine Volumes of the Magazine</h2>
-        </div>
-        <a href="archive.html" class="editorial-link">Explore Magazines <span class="btn-arrow">›</span></a>
-      </div>
-
-      <div class="category-index-list">
-        <a href="archive.html?category=destinations" class="category-index-item">
-          <span class="category-index-name">Let’s go somewhere</span>
-        </a>
-        <a href="archive.html?category=sunsets" class="category-index-item">
-          <span class="category-index-name">Before the sun sets</span>
-        </a>
-        <a href="archive.html?category=people" class="category-index-item">
-          <span class="category-index-name">Noticing People</span>
-        </a>
-        <a href="archive.html?category=architecture" class="category-index-item">
-          <span class="category-index-name">Architecture</span>
-        </a>
-        <a href="archive.html?category=landscapes" class="category-index-item">
-          <span class="category-index-name">Landscapes</span>
-        </a>
-        <a href="archive.html?category=culture" class="category-index-item">
-          <span class="category-index-name">Culture</span>
-        </a>
-        <a href="archive.html?category=the-wild" class="category-index-item">
-          <span class="category-index-name">The Wild</span>
-        </a>
-        <a href="archive.html?category=black-and-white" class="category-index-item">
-          <span class="category-index-name">Black &amp; White</span>
-        </a>
-        <a href="archive.html?category=quiet-things" class="category-index-item">
-          <span class="category-index-name">The Quiet Things</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sculpted Curve Divider: Deep Warm Parchment -> Light Parchment -->
-  <div class="section-wave" style="background-color:var(--bg-band);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#F4EAE1" d="M0,20 C480,72 960,6 1440,46 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <!-- What I Stand By -->
-  <section class="section band-light">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header-copy">
-          <h2 class="display-lg">What I Stand By</h2>
-        </div>
-      </div>
-
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <h3>Ubuntu</h3>
-          <p>We are the beginning of the human species. Along the way, we forgot. But what you are, never disappears.
+        <div class="copy">
+          <p class="lede">
+            I make films, essays, photographs and audio for lodges, tourism boards, and heritage and conservation organisations across Africa and the globe.
           </p>
-        </div>
-        <div class="pillar-card">
-          <h3>Women</h3>
-          <p>We are God.</p>
-        </div>
-        <div class="pillar-card">
-          <h3>Adventure</h3>
-          <p>To know the world is to know yourself.</p>
-        </div>
-        <div class="pillar-card">
-          <h3>Ease</h3>
-          <p>Life is yours. Take it. Take it all.</p>
+          <div class="cta" style="margin-top:6px;">
+            <a class="btn solid" href="contact.html">Start a conversation</a>
+            <a class="btn outline" href="guest.html">See an archive</a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="archival-ornament" style="margin-top:4rem;" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-        </svg>
+    <!-- 10. JOURNAL (Notes between archives) -->
+    <section class="block">
+      <div class="wrap">
+        <div class="head-row">
+          <p class="kicker">Journal</p>
+          <h2 class="sec">Notes between archives</h2>
+        </div>
+        <div class="rows">
+          <a class="r" href="https://conversationswithj.substack.com/p/what-if-all-women-unsubscribed?r=28tnk7&utm_medium=ios" target="_blank" rel="noopener">
+            <span class="meta">25 April 2026</span>
+            <h3>What if all women unsubscribed</h3>
+            <span class="meta">Essay</span>
+          </a>
+          <a class="r" href="https://conversationswithj.substack.com/p/i-woke-up-obsessed-with-being-african?r=28tnk7&utm_medium=ios" target="_blank" rel="noopener">
+            <span class="meta">12 March 2026</span>
+            <h3>I woke up obsessed with being African</h3>
+            <span class="meta">Essay</span>
+          </a>
+          <a class="r" href="#" data-open-manuscript>
+            <span class="meta">2024</span>
+            <h3>Purple Haze</h3>
+            <span class="meta">Poetry collection</span>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Sculpted Curve Divider: Light Parchment -> Deep Footer -->
-  <div class="section-wave" style="background-color:var(--bg-page);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#1D120D" d="M0,48 C420,4 1020,66 1440,18 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
+    </section>
+  </main>
 
   <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <span class="eyebrow">Let’s Work Together</span>
-          <h2 class="footer-headline">
-            Through my exploration of the world, I capture its beauty, culture, and everyday moments.
-          </h2>
-          <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
-            <a href="mailto:j.jnalubega1@gmail.com" class="btn-on-dark">j.jnalubega1@gmail.com <span class="btn-arrow">›</span></a>
-            <a href="https://wa.me/256704109969" target="_blank" rel="noopener" class="btn-outline-dark">WhatsApp Me <span class="btn-arrow">›</span></a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Pages</h4>
-          <ul class="footer-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Me</a></li>
-            <li><a href="destinations.html">Destinations</a></li>
-            <li><a href="archive.html">Magazines</a></li>
-            <li><a href="journal.html">Journal &amp; Podcast</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Elsewhere</h4>
-          <ul class="footer-list">
-            <li><a href="https://podcasts.apple.com/ug/podcast/conversations-with-j/id1732992063" target="_blank"
-                rel="noopener">Apple Podcasts</a></li>
-            <li><a href="https://afripods.com/podcast/conversations-with-j" target="_blank" rel="noopener">Afripods</a>
-            </li>
-            <li><a href="https://youtube.com/@joycenalubega3482?si=bUtZfcHJkT7BmYkL" target="_blank"
-                rel="noopener">YouTube</a></li>
-            <li><a href="https://open.substack.com/pub/conversationswithj" target="_blank" rel="noopener">Substack</a>
-            </li>
-            <li><a href="https://www.instagram.com/conversations_with_j" target="_blank" rel="noopener">Instagram</a>
-            </li>
-          </ul>
+  <footer class="site">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="index.html" style="justify-self:start;">Archived by J</a>
+        <p class="tag">The world is a canvas for us to paint our discoveries.</p>
+        <div class="cta" style="margin-top:18px;">
+          <a class="btn outline" href="https://wa.me/256704109969" target="_blank" rel="noopener">WhatsApp Me</a>
+          <a class="btn outline" href="mailto:j.jnalubega1@gmail.com">Email J</a>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>© Archive by J · Joyce Nalubega</span>
-        <span>Kampala, Uganda · All Rights Reserved</span>
+      <ul>
+        <li><a href="archive.html">Archives</a></li>
+        <li><a href="conversations.html">Conversations with J</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="contact.html">Work with me</a></li>
+      </ul>
+      <div>
+        <p class="kicker" style="color:var(--on-earth-soft); margin-bottom:10px;">Follow Conversations with J</p>
+        <ul>
+          <li><a href="https://www.instagram.com/conversations_with_j" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://youtube.com/@joycenalubega3482?si=bUtZfcHJkT7BmYkL" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://open.substack.com/pub/conversationswithj" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://podcasts.apple.com/ug/podcast/conversations-with-j/id1732992063" target="_blank" rel="noopener">Apple Podcasts</a></li>
+          <li><a href="https://afripods.com/podcast/conversations-with-j" target="_blank" rel="noopener">Afripods</a></li>
+        </ul>
       </div>
     </div>
   </footer>
@@ -418,5 +354,4 @@
   <script src="js/player.js"></script>
   <script src="js/main.js"></script>
 </body>
-
 </html>

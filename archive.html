@@ -1,145 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Magazines — Archive by J</title>
-  <meta name="description"
-    content="Nine visual magazine volumes by Joyce Nalubega — photo essays, field notes, and stories across East Africa." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Archives — Archived by J</title>
+  <meta name="description" content="Places kept so far — each archive is one journey told four ways: a film, an essay magazine, a set of photographs and a conversation." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-
 <body>
-  <header class="site-header">
-    <div class="nav-inner">
-      <a href="index.html" class="brand-mark">
-        Archive by J
-      </a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Me</a></li>
-          <li><a href="destinations.html">Destinations</a></li>
-          <li><a href="archive.html" class="active">Magazines</a></li>
-          <li><a href="journal.html">Journal &amp; Podcast</a></li>
-        </ul>
+  <header class="site" id="siteHeader">
+    <div class="wrap">
+      <nav class="side left" aria-label="Main">
+        <a href="archive.html" class="active">Archives</a>
+        <a href="conversations.html">Conversations with J</a>
       </nav>
-      <a href="https://wa.me/256704109969" target="_blank" rel="noopener" class="nav-listen-btn">
-        Reach Out <span class="btn-arrow">›</span>
-      </a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="brand" href="index.html">Archived by J</a>
+      <nav class="side right" aria-label="More">
+        <a href="about.html">About</a>
+        <a class="talk" href="contact.html">Work with me</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteHeader">Menu</button>
     </div>
   </header>
 
-  <div class="mobile-nav" id="mobile-nav">
-    <ul class="mobile-nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About Me</a></li>
-      <li><a href="destinations.html">Destinations</a></li>
-      <li><a href="archive.html">Magazines</a></li>
-      <li><a href="journal.html">Journal &amp; Podcast</a></li>
-    </ul>
-    <div style="display:flex; flex-direction:column; gap:0.85rem; align-items:flex-start;">
-      <a href="mailto:j.jnalubega1@gmail.com"
-        style="color:var(--cream-50); font-size:1.05rem;">j.jnalubega1@gmail.com</a>
-      <a href="https://wa.me/256704109969" target="_blank" rel="noopener" class="btn-on-dark" style="width:100%;">
-        WhatsApp Me <span class="btn-arrow">›</span>
-      </a>
+  <main>
+    <div class="wrap pagehead">
+      <p class="kicker">The archives</p>
+      <h1>Places kept so far</h1>
+      <p class="lede soft" style="margin-top:18px;">
+        Each archive is one journey told four ways: a film, an essay magazine, a set of photographs and a conversation.
+      </p>
     </div>
-  </div>
 
-  <section class="page-banner on-dark">
-    <div class="container">
-      <div class="page-banner-grid">
-        <div>
-          <h1 class="display-xl">Magazines</h1>
-        </div>
-        <div class="page-banner-right">
-          <!-- Coastal Cruising Sailboat & Ocean Wave Motif -->
-          <div class="page-banner-motif" aria-hidden="true">
-            <svg viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M46 10 L46 42" />
-              <path d="M46 12 L72 38 L46 38 Z" fill="rgba(244,234,225,0.12)" />
-              <path d="M42 18 L24 38 L42 38 Z" fill="rgba(244,234,225,0.08)" />
-              <path d="M18 42 L78 42 L70 50 L26 50 Z" fill="rgba(244,234,225,0.12)" />
-              <path d="M10 56 Q 26 51, 42 56 T 74 56 T 88 55" opacity="0.72" />
-            </svg>
-          </div>
-          <p class="page-banner-intro">
-            Nine visual magazine volumes documenting light, land, architecture, people, and quiet moments. Select a
-            volume or open any issue to read the story and notes inside.
-          </p>
+    <section class="block" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="rows">
+          <a class="r" href="guest.html">
+            <span class="meta">Uganda</span>
+            <div>
+              <h3><em>To the Guest After Me</em></h3>
+              <p class="meta">Lake Bunyonyi and Kisoro, Uganda · What does it mean to experience a place without owning it?</p>
+            </div>
+            <span class="meta">Open archive</span>
+          </a>
+
+          <a class="r" href="conversations.html">
+            <span class="meta">Tanzania</span>
+            <div>
+              <h3><em>Becoming</em></h3>
+              <p class="meta">Zanzibar, Tanzania · The art of unlearning and relearning self</p>
+            </div>
+            <span class="meta">Listen</span>
+          </a>
+
+          <a class="r" href="#" data-youtube-id="Uu1Uygn7FRI" data-youtube-title="Something about the water — Avocado Bay Private Retreat">
+            <span class="meta">Uganda</span>
+            <div>
+              <h3><em>Something about the water</em></h3>
+              <p class="meta">Avocado Bay Private Retreat · The places we call home</p>
+            </div>
+            <span class="meta">Watch film</span>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="section-wave" style="background-color:var(--espresso-900);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#F4EAE1" d="M0,48 C400,6 1040,70 1440,18 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <section class="section band-light">
-    <div class="container">
-      <div class="archive-filters" id="archive-filters" aria-label="Archive photo categories"></div>
-      <div class="archive-grid" id="archive-grid"></div>
-    </div>
-  </section>
-
-  <div class="section-wave" style="background-color:var(--bg-page);" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path fill="#1D120D" d="M0,48 C420,4 1020,66 1440,18 L1440,72 L0,72 Z"></path>
-    </svg>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <span class="eyebrow">Commission &amp; Prints</span>
-          <h2 class="footer-headline">
-            Interested in a visual story or archival collaboration?
-          </h2>
-          <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
-            <a href="mailto:j.jnalubega1@gmail.com" class="btn-on-dark">j.jnalubega1@gmail.com <span class="btn-arrow">›</span></a>
-            <a href="https://wa.me/256704109969" target="_blank" rel="noopener" class="btn-outline-dark">WhatsApp Me <span class="btn-arrow">›</span></a>
-          </div>
+    <!-- Visual Cards Grid -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="head-row">
+          <p class="kicker">Selected scenes</p>
+          <h2 class="sec">Across East Africa</h2>
         </div>
-        <div class="footer-col">
-          <h4>Pages</h4>
-          <ul class="footer-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Me</a></li>
-            <li><a href="destinations.html">Destinations</a></li>
-            <li><a href="archive.html">Magazines</a></li>
-            <li><a href="journal.html">Journal &amp; Podcast</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Elsewhere</h4>
-          <ul class="footer-list">
-            <li><a href="https://podcasts.apple.com/ug/podcast/conversations-with-j/id1732992063" target="_blank"
-                rel="noopener">Apple Podcasts</a></li>
-            <li><a href="https://afripods.com/podcast/conversations-with-j" target="_blank" rel="noopener">Afripods</a>
-            </li>
-            <li><a href="https://youtube.com/@joycenalubega3482?si=bUtZfcHJkT7BmYkL" target="_blank"
-                rel="noopener">YouTube</a></li>
-            <li><a href="https://open.substack.com/pub/conversationswithj" target="_blank" rel="noopener">Substack</a>
-            </li>
-            <li><a href="https://www.instagram.com/conversations_with_j" target="_blank" rel="noopener">Instagram</a>
-            </li>
-          </ul>
+        <div class="cards">
+          <a class="card" href="guest.html">
+            <figure class="plate">
+              <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Lake Bunyonyi and Kisoro" loading="lazy" />
+            </figure>
+            <span class="soft" style="font-size:0.9rem;">Lake Bunyonyi &amp; Kisoro, Uganda</span>
+            <h3>To the Guest After Me</h3>
+            <p>On being a guest in a place, and what we leave for whoever comes next.</p>
+          </a>
+
+          <a class="card" href="conversations.html">
+            <figure class="plate">
+              <img src="https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=900&q=80" alt="Zanzibar, Tanzania" loading="lazy" />
+            </figure>
+            <span class="soft" style="font-size:0.9rem;">Zanzibar, Tanzania</span>
+            <h3>Becoming</h3>
+            <p>The art of unlearning and relearning self along the Indian Ocean.</p>
+          </a>
+
+          <a class="card" href="#" data-youtube-id="Uu1Uygn7FRI" data-youtube-title="Something about the water — Avocado Bay Private Retreat">
+            <figure class="plate">
+              <img src="assets/hero-poster.jpg" alt="Avocado Bay Private Retreat" loading="lazy" />
+            </figure>
+            <span class="soft" style="font-size:0.9rem;">Avocado Bay Private Retreat</span>
+            <h3>Something about the water</h3>
+            <p>The places we call home — before the sun sets over the bay.</p>
+          </a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© Archive by J · Joyce Nalubega</span>
-        <span>Kampala, Uganda · All Rights Reserved</span>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="index.html" style="justify-self:start;">Archived by J</a>
+        <p class="tag">The world is a canvas for us to paint our discoveries.</p>
+        <div class="cta" style="margin-top:18px;">
+          <a class="btn outline" href="https://wa.me/256704109969" target="_blank" rel="noopener">WhatsApp Me</a>
+          <a class="btn outline" href="mailto:j.jnalubega1@gmail.com">Email J</a>
+        </div>
+      </div>
+      <ul>
+        <li><a href="archive.html">Archives</a></li>
+        <li><a href="conversations.html">Conversations with J</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="contact.html">Work with me</a></li>
+      </ul>
+      <div>
+        <p class="kicker" style="color:var(--on-earth-soft); margin-bottom:10px;">Follow Conversations with J</p>
+        <ul>
+          <li><a href="https://www.instagram.com/conversations_with_j" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://youtube.com/@joycenalubega3482?si=bUtZfcHJkT7BmYkL" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://open.substack.com/pub/conversationswithj" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://podcasts.apple.com/ug/podcast/conversations-with-j/id1732992063" target="_blank" rel="noopener">Apple Podcasts</a></li>
+          <li><a href="https://afripods.com/podcast/conversations-with-j" target="_blank" rel="noopener">Afripods</a></li>
+        </ul>
       </div>
     </div>
   </footer>
@@ -148,5 +139,4 @@
   <script src="js/player.js"></script>
   <script src="js/main.js"></script>
 </body>
-
 </html>
