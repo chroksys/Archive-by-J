@@ -408,11 +408,45 @@
     });
   });
 
+  /* 8. Seamless Hero Background Video Fade-In (stays on local poster until video plays) */
+  function initHeroVideoReveal() {
+    const iframe = document.getElementById("hero-yt-player");
+    if (!iframe) return;
+
+    const revealVideo = () => iframe.classList.add("is-playing");
+
+    // Listen to YouTube IFrame API state messages (playerState 1 === PLAYING)
+    window.addEventListener("message", (event) => {
+      if (!event.origin || !event.origin.includes("youtube.com")) return;
+      try {
+        const payload = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (
+          payload &&
+          ((payload.event === "onStateChange" && payload.info === 1) ||
+            (payload.event === "infoDelivery" && payload.info && payload.info.playerState === 1))
+        ) {
+          revealVideo();
+        }
+      } catch (_) {}
+    });
+
+    // Subscribe to YouTube iframe events once the iframe finishes loading
+    iframe.addEventListener("load", () => {
+      try {
+        iframe.contentWindow.postMessage(
+          JSON.stringify({ event: "listening", id: "hero-yt-player" }),
+          "https://www.youtube.com"
+        );
+      } catch (_) {}
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", async () => {
     if (window.ARCHIVE_READY) {
       await window.ARCHIVE_READY;
     }
     initNavigation();
+    initHeroVideoReveal();
     initEpisodeLists();
     initNotesLists();
     initFilmsList();

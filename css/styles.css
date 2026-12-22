@@ -712,8 +712,17 @@ button {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: url('https://i.ytimg.com/vi/Uu1Uygn7FRI/maxresdefault.jpg') center/cover no-repeat,
-    url('https://i.ytimg.com/vi/Uu1Uygn7FRI/hqdefault.jpg') center/cover no-repeat;
+  background-color: var(--espresso-950);
+}
+
+.hero-video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  filter: sepia(0.22) contrast(1.04) brightness(0.76);
 }
 
 .hero-video-iframe {
@@ -728,6 +737,12 @@ button {
   pointer-events: none;
   border: 0;
   filter: sepia(0.22) contrast(1.04) brightness(0.72);
+  opacity: 0;
+  transition: opacity 1.15s var(--ease);
+}
+
+.hero-video-iframe.is-playing {
+  opacity: 1;
 }
 
 .hero-scrim {
