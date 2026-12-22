@@ -706,9 +706,25 @@ button {
   width: 100%;
   line-height: 0;
   overflow: hidden;
-  z-index: 3;
+  z-index: 4;
   margin-top: -1px;
   margin-bottom: -1px;
+}
+
+/* Seamless overlap: pull hero wave directly over the bottom of hero video & subpage banners
+   so gradients or video flow right into the curve with ZERO horizontal color seam */
+.hero-video-section + .section-wave,
+.page-banner + .section-wave {
+  background-color: transparent !important;
+  margin-top: calc(clamp(36px, 5vw, 72px) * -1);
+}
+
+.hero-video-section .hero-content {
+  padding-bottom: clamp(5.5rem, 10vh, 7.5rem);
+}
+
+.page-banner {
+  padding-bottom: clamp(5.5rem, 8.5vw, 7.25rem);
 }
 
 .section-wave svg {
@@ -888,7 +904,7 @@ button {
   background: radial-gradient(circle at 82% 28%, rgba(110, 76, 59, 0.36) 0%, rgba(43, 28, 21, 0) 58%),
     linear-gradient(135deg, #241711 0%, #2B1C15 55%, #37231A 100%);
   color: var(--cream-50);
-  padding: calc(96px + clamp(3.5rem, 7vw, 5.75rem)) 0 clamp(3.75rem, 6.5vw, 5.25rem);
+  padding: calc(96px + clamp(3.5rem, 7vw, 5.75rem)) 0 clamp(5.5rem, 8.5vw, 7.25rem);
 }
 
 .page-banner .container {
