@@ -41,10 +41,17 @@
     if (toggle && drawer) {
       toggle.addEventListener("click", () => {
         const open = drawer.classList.toggle("is-open");
+        toggle.classList.toggle("is-open", open);
         toggle.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
       });
       drawer.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => drawer.classList.remove("is-open"));
+        link.addEventListener("click", () => {
+          drawer.classList.remove("is-open");
+          toggle.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        });
       });
     }
   }

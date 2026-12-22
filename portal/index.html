@@ -154,11 +154,36 @@
       color: var(--sand-300);
     }
     @media (max-width: 720px) {
+      .portal-shell {
+        padding: 1.75rem 1rem 4rem;
+      }
       .portal-form-grid {
         grid-template-columns: 1fr;
       }
+      .portal-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+      }
+      .portal-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .portal-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
       .publish-bar {
-        border-radius: var(--radius-lg);
+        bottom: max(12px, env(safe-area-inset-bottom));
+        border-radius: 22px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+      }
+      .passphrase-input,
+      #publish-live-btn {
+        width: 100%;
       }
     }
   </style>
