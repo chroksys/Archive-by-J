@@ -515,6 +515,55 @@ button {
   border-color: rgba(210, 184, 164, 0.3);
 }
 
+/* Adaptive Contrast: Light Warm Parchment Pill Navbar when over Dark Espresso Sections */
+.site-header.is-on-dark,
+.site-header.is-transparent.is-on-dark,
+.site-header.is-transparent.is-scrolled.is-on-dark {
+  background-color: rgba(244, 234, 225, 0.94);
+  color: var(--espresso-900);
+  border-color: rgba(43, 28, 21, 0.2);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.site-header.is-on-dark .brand-mark {
+  color: var(--espresso-900);
+}
+
+.site-header.is-on-dark .brand-mark span {
+  color: var(--umber-600);
+}
+
+.site-header.is-on-dark .nav-links a {
+  color: var(--umber-700);
+}
+
+.site-header.is-on-dark .nav-links a:hover,
+.site-header.is-on-dark .nav-links a.active {
+  color: var(--espresso-900);
+  background-color: rgba(43, 28, 21, 0.1);
+}
+
+.site-header.is-on-dark .nav-listen-btn {
+  background-color: var(--espresso-900);
+  color: var(--cream-50);
+}
+
+.site-header.is-on-dark .nav-listen-btn:hover {
+  background-color: var(--umber-700);
+}
+
+.site-header.is-on-dark .nav-listen-btn .blink-mark {
+  background-color: var(--sand-300);
+}
+
+.site-header.is-on-dark .menu-toggle {
+  background-color: rgba(43, 28, 21, 0.1);
+}
+
+.site-header.is-on-dark .menu-toggle span {
+  background-color: var(--espresso-900);
+}
+
 .nav-inner {
   height: 100%;
   padding: 0 1.35rem 0 1.75rem;

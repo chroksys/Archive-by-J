@@ -9,15 +9,31 @@
   const ICON_PLAY =
     '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.4L13.6 8 4 13.6V2.4z"/></svg>';
 
-  /* 1. Floating Nav Scroll State + Mobile Drawer */
+  /* 1. Floating Nav Adaptive Contrast + Scroll State + Mobile Drawer */
   function initNavigation() {
     const header = document.querySelector(".site-header");
-    if (header && header.classList.contains("is-transparent")) {
-      const onScroll = () => {
-        header.classList.toggle("is-scrolled", window.scrollY > 50);
+    if (header) {
+      const updateNavContrast = () => {
+        if (header.classList.contains("is-transparent")) {
+          header.classList.toggle("is-scrolled", window.scrollY > 50);
+        }
+        const darkSections = document.querySelectorAll(
+          ".hero-video-section, .page-banner, .band-espresso, .site-footer"
+        );
+        const navY = 48; // Vertical center of the floating pill navbar
+        let overDark = false;
+        darkSections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (navY >= rect.top && navY <= rect.bottom) {
+            overDark = true;
+          }
+        });
+        header.classList.toggle("is-on-dark", overDark);
       };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+
+      window.addEventListener("scroll", updateNavContrast, { passive: true });
+      window.addEventListener("resize", updateNavContrast, { passive: true });
+      updateNavContrast();
     }
 
     const toggle = document.getElementById("menu-toggle");
