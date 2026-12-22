@@ -72,7 +72,7 @@
           <div class="dock-info">
             <span class="dock-show">
               <span class="blink-mark" id="dock-blink" aria-hidden="true"></span>
-              Conversations with J · <span id="dock-ep-code">${ep.code}</span>
+              Conversations with J
             </span>
             <div class="dock-title" id="dock-ep-title">${ep.title}</div>
           </div>

@@ -111,7 +111,6 @@
             <p class="ep-desc">${ep.description}</p>
           </div>
           <div class="ep-meta">
-            <div>${ep.code}</div>
             <div>${ep.duration} · ${ep.date}</div>
           </div>
         </article>
@@ -141,7 +140,6 @@
                 <img src="${note.image}" alt="${note.title}" loading="lazy" />
               </div>
               <div class="note-body">
-                <span class="eyebrow">${note.source}</span>
                 <h3 class="display-sm">${note.title}</h3>
                 <p>${note.excerpt}</p>
                 <div class="note-footer">${footerBtns}</div>
@@ -171,8 +169,7 @@
               </div>
             </div>
           </div>
-          <span class="eyebrow">${film.code}</span>
-          <h3 class="display-sm" style="color:var(--cream-50); margin-top:0.4rem;">${film.title}</h3>
+          <h3 class="display-sm" style="color:var(--cream-50); margin-top:0.2rem;">${film.title}</h3>
           <p style="color:var(--sand-300); margin-top:0.5rem;">${film.description}</p>
         </article>
       `
@@ -311,10 +308,10 @@
           <figcaption class="archive-caption">
             <div class="archive-caption-top">
               <span class="archive-caption-title">${item.title}</span>
-              <span class="archive-caption-code">${item.code} · ${item.location}</span>
+              <span class="archive-caption-code">${item.location}</span>
             </div>
             <p class="archive-caption-teaser">${item.teaser}</p>
-            <span class="archive-caption-cta">Read Issue Notes ›</span>
+            <span class="archive-caption-cta">Read Notes ›</span>
           </figcaption>
         </figure>
       `
