@@ -8,13 +8,82 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../css/styles.css" />
   <style>
+    :root {
+      --bg-page: var(--paper, #F7F0E8);
+      --bg-surface: var(--paper-2, #EDE2D4);
+      --espresso-900: var(--earth, #6E452C);
+      --umber-700: var(--ink-soft, #6E5342);
+      --cream-50: var(--on-earth, #FBF5EE);
+      --sand-300: var(--on-earth-soft, #E8D5C1);
+      --rule-light: var(--rule, #D8C5B2);
+      --rule-strong: var(--rule, #D8C5B2);
+      --radius-lg: 18px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font-display: var(--display, 'Fraunces', Georgia, serif);
+      --font-editorial: var(--editorial, 'Cormorant Garamond', Georgia, serif);
+      --font-body: var(--body, 'Newsreader', Georgia, serif);
+      --shadow-soft: 0 10px 26px rgba(46, 30, 21, 0.08);
+      --shadow-float: 0 16px 38px rgba(46, 30, 21, 0.24);
+    }
     body {
       padding-bottom: 4rem;
     }
+    .btn-primary, .btn-outline, .btn-on-dark, .country-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.72rem 1.45rem;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .btn-primary {
+      background-color: var(--earth);
+      color: var(--on-earth);
+      border: 1px solid var(--earth);
+    }
+    .btn-primary:hover {
+      background-color: var(--earth-2);
+      border-color: var(--earth-2);
+    }
+    .btn-outline, .country-tab {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    .btn-outline:hover, .country-tab:hover, .country-tab.active {
+      background-color: var(--earth);
+      color: var(--on-earth);
+      border-color: var(--earth);
+    }
+    .btn-on-dark {
+      background-color: var(--amber-on-earth);
+      color: #2A1809;
+      border: 1px solid var(--amber-on-earth);
+    }
+    .btn-on-dark:hover {
+      background-color: var(--on-earth);
+      border-color: var(--on-earth);
+    }
+    .eyebrow {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--amber);
+      font-size: 1.02rem;
+    }
+    .display-lg { font-size: clamp(2rem, 4vw, 3.1rem); }
+    .display-md { font-size: clamp(1.45rem, 2.5vw, 2rem); }
     .portal-shell {
       max-width: 1060px;
       margin: 0 auto;
-      padding: 3rem var(--gutter) 5rem;
+      padding: 3rem 22px 5rem;
     }
     .portal-topbar {
       display: flex;
