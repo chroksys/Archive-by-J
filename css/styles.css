@@ -292,7 +292,7 @@ nav.side a.talk.active {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.18) brightness(0.76) contrast(1.03);
+  filter: brightness(0.92);
 }
 
 .hero-iframe {
@@ -306,7 +306,7 @@ nav.side a.talk.active {
   transform: translate(-50%, -50%) scale(1.06);
   pointer-events: none;
   border: 0;
-  filter: sepia(0.18) brightness(0.74);
+  filter: brightness(0.92);
   opacity: 0;
   transition: opacity 1.1s var(--ease);
 }
@@ -321,9 +321,9 @@ nav.side a.talk.active {
   z-index: 1;
   background: linear-gradient(
     0deg,
-    rgba(132, 86, 52, 0.84) 0%,
-    rgba(158, 107, 67, 0.42) 48%,
-    rgba(132, 86, 52, 0.14) 100%
+    rgba(38, 26, 18, 0.62) 0%,
+    rgba(38, 26, 18, 0.22) 36%,
+    rgba(38, 26, 18, 0) 66%
   );
 }
 
