@@ -720,8 +720,8 @@ button {
 
 /* Seamless overlap: pull hero wave directly over the bottom of hero video & subpage banners
    so gradients or video flow right into the curve with ZERO horizontal color seam */
-.hero-video-section + .section-wave,
-.page-banner + .section-wave {
+.hero-video-section+.section-wave,
+.page-banner+.section-wave {
   background-color: transparent !important;
   margin-top: calc(clamp(36px, 5vw, 72px) * -1);
 }
@@ -896,10 +896,12 @@ button {
    SUBPAGE BANNER + EDITORIAL TRAVEL & ARCHIVE MOTIF (Right Column, Above Copy)
    ========================================================================== */
 @keyframes motifFloat {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -1837,8 +1839,8 @@ button {
   padding: 0.55rem 1.25rem 0.55rem 0.8rem;
   opacity: 1;
   transition: opacity 0.45s var(--ease), transform 0.45s var(--ease),
-              background-color 0.45s var(--ease), color 0.45s var(--ease),
-              border-color 0.45s var(--ease);
+    background-color 0.45s var(--ease), color 0.45s var(--ease),
+    border-color 0.45s var(--ease);
 }
 
 /* Adaptive Contrast: Light Warm Parchment Theme when floating over Dark Espresso Sections */
@@ -2109,18 +2111,24 @@ button {
 }
 
 .modal-close {
-  font-family: var(--font-body);
-  font-size: 0.88rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--sand-300);
-  padding: 0.4rem 1rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(250, 244, 238, 0.3);
-  transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
+  border: 1px solid rgba(250, 244, 238, 0.34);
+  background-color: transparent;
+  flex-shrink: 0;
+  transition: background-color 0.24s var(--ease), color 0.24s var(--ease), border-color 0.24s var(--ease), transform 0.24s var(--ease);
 }
 
 .modal-close:hover {
   background-color: var(--cream-50);
   color: var(--espresso-900);
+  border-color: var(--cream-50);
+  transform: rotate(90deg);
 }
 
 .modal-video-wrap {
@@ -2192,21 +2200,24 @@ button {
 }
 
 .modal-close-light {
-  font-family: var(--font-body);
-  font-size: 0.88rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--espresso-900);
-  padding: 0.38rem 1rem;
-  border-radius: var(--radius-pill);
   border: 1px solid var(--umber-600);
   background-color: transparent;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
   flex-shrink: 0;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
 .modal-close-light:hover {
   background-color: var(--espresso-900);
   color: var(--cream-50);
   border-color: var(--espresso-900);
+  transform: rotate(90deg);
 }
 
 .magazine-spread-media {

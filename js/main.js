@@ -189,7 +189,9 @@
         <div class="modal-frame" role="dialog" aria-modal="true" aria-label="Film player">
           <div class="modal-header">
             <span class="eyebrow" id="video-modal-title">Film</span>
-            <button type="button" class="modal-close" data-close-modal="video-modal">Close ×</button>
+            <button type="button" class="modal-close" data-close-modal="video-modal" aria-label="Close">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+            </button>
           </div>
           <div class="modal-video-wrap" id="video-modal-body"></div>
         </div>
@@ -215,7 +217,7 @@
         modal.classList.add("is-open");
       }
 
-      if (e.target.matches('[data-close-modal="video-modal"]') || e.target === modal) {
+      if (e.target.closest('[data-close-modal="video-modal"]') || e.target === modal) {
         modal.classList.remove("is-open");
         document.getElementById("video-modal-body").innerHTML = "";
       }
@@ -233,7 +235,9 @@
         <div class="modal-frame" role="dialog" aria-modal="true" aria-label="Purple Haze Manuscript Excerpts">
           <div class="modal-header">
             <span class="eyebrow">Purple Haze · Selected Excerpts by _J_</span>
-            <button type="button" class="modal-close" data-close-modal="manuscript-modal">Close ×</button>
+            <button type="button" class="modal-close" data-close-modal="manuscript-modal" aria-label="Close">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+            </button>
           </div>
           <div class="modal-reader">
             ${DATA.purpleHazeExcerpts
@@ -262,7 +266,7 @@
         e.preventDefault();
         modal.classList.add("is-open");
       }
-      if (e.target.matches('[data-close-modal="manuscript-modal"]') || e.target === modal) {
+      if (e.target.closest('[data-close-modal="manuscript-modal"]') || e.target === modal) {
         modal.classList.remove("is-open");
       }
     });
@@ -341,7 +345,9 @@
           <div class="magazine-spread-body">
             <div class="magazine-spread-top">
               <span class="eyebrow" id="lb-volume">Volume</span>
-              <button type="button" class="modal-close-light" data-close-modal="archive-lightbox">Close ×</button>
+              <button type="button" class="modal-close-light" data-close-modal="archive-lightbox" aria-label="Close">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+              </button>
             </div>
             <h3 class="display-md" id="lb-title"></h3>
             <blockquote class="magazine-spread-quote" id="lb-quote"></blockquote>
@@ -382,7 +388,7 @@
     });
 
     document.addEventListener("click", (e) => {
-      if (e.target.matches('[data-close-modal="archive-lightbox"]') || e.target === lb) {
+      if (e.target.closest('[data-close-modal="archive-lightbox"]') || e.target === lb) {
         lb.classList.remove("is-open");
       }
     });
