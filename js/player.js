@@ -256,18 +256,39 @@
       toggleEpisode(trigger.getAttribute("data-play-episode"));
     });
 
-    // Creative scroll interaction: fade out while scrolling, fade back in when scroll stops
+    // Adaptive Contrast + Scroll Fade-Out/Fade-In
     let scrollTimer = null;
     const dockEl = document.getElementById("podcast-dock");
+
+    function updateDockContrast() {
+      if (!dockEl) return;
+      const darkSections = document.querySelectorAll(
+        ".hero-video-section, .page-banner, .band-espresso, .site-footer"
+      );
+      const dockY = window.innerHeight - 53; // Vertical center of the floating player
+      let overDark = false;
+      darkSections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (dockY >= rect.top && dockY <= rect.bottom) {
+          overDark = true;
+        }
+      });
+      dockEl.classList.toggle("is-on-dark", overDark);
+    }
+
     if (dockEl) {
+      updateDockContrast();
+      window.addEventListener("resize", updateDockContrast, { passive: true });
       window.addEventListener(
         "scroll",
         () => {
+          updateDockContrast();
           if (!dockEl.matches(":hover")) {
             dockEl.classList.add("is-scrolling-hidden");
           }
           clearTimeout(scrollTimer);
           scrollTimer = setTimeout(() => {
+            updateDockContrast();
             dockEl.classList.remove("is-scrolling-hidden");
           }, 420);
         },

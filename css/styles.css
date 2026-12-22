@@ -1764,7 +1764,71 @@ button {
   align-items: center;
   padding: 0.55rem 1.25rem 0.55rem 0.8rem;
   opacity: 1;
-  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease),
+              background-color 0.45s var(--ease), color 0.45s var(--ease),
+              border-color 0.45s var(--ease);
+}
+
+/* Adaptive Contrast: Light Warm Parchment Theme when floating over Dark Espresso Sections */
+.podcast-dock.is-on-dark {
+  background-color: rgba(244, 234, 225, 0.95);
+  color: var(--espresso-900);
+  border-color: rgba(43, 28, 21, 0.22);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.podcast-dock.is-on-dark .dock-art {
+  border-color: rgba(43, 28, 21, 0.28);
+}
+
+.podcast-dock.is-on-dark .dock-show,
+.podcast-dock.is-on-dark .dock-time {
+  color: var(--umber-600);
+}
+
+.podcast-dock.is-on-dark .dock-title {
+  color: var(--espresso-900);
+}
+
+.podcast-dock.is-on-dark .blink-mark {
+  background-color: var(--umber-600);
+}
+
+.podcast-dock.is-on-dark .dock-btn {
+  color: var(--umber-700);
+}
+
+.podcast-dock.is-on-dark .dock-btn:hover {
+  color: var(--espresso-900);
+  background-color: rgba(43, 28, 21, 0.08);
+}
+
+.podcast-dock.is-on-dark .dock-play-main {
+  background-color: var(--espresso-900);
+  color: var(--cream-50);
+}
+
+.podcast-dock.is-on-dark .dock-play-main:hover {
+  background-color: var(--umber-700);
+}
+
+.podcast-dock.is-on-dark .dock-range {
+  background: rgba(43, 28, 21, 0.22);
+}
+
+.podcast-dock.is-on-dark .dock-range::-webkit-slider-thumb {
+  background: var(--espresso-900);
+}
+
+.podcast-dock.is-on-dark .dock-speed {
+  border-color: rgba(43, 28, 21, 0.32);
+  color: var(--espresso-900);
+}
+
+.podcast-dock.is-on-dark .dock-speed:hover {
+  background-color: var(--espresso-900);
+  color: var(--cream-50);
+  border-color: var(--espresso-900);
 }
 
 .podcast-dock.is-scrolling-hidden {
