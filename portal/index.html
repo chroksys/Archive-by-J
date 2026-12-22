@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Creator Portal — Archive by J</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .portal-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 3rem var(--gutter) 5rem;
+    }
+    .portal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .portal-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--rule-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .portal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 2rem;
+    }
+    .portal-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .portal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .portal-field.is-full {
+      grid-column: 1 / -1;
+    }
+    .portal-field label {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--umber-700);
+    }
+    .portal-input,
+    .portal-select,
+    .portal-textarea {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--espresso-900);
+      background-color: var(--bg-page);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 1rem;
+      outline: none;
+      transition: border-color 0.25s var(--ease);
+    }
+    .portal-input:focus,
+    .portal-select:focus,
+    .portal-textarea:focus {
+      border-color: var(--espresso-900);
+    }
+    .portal-textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    .portal-status {
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--espresso-900);
+      color: var(--cream-50);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+    .portal-status.is-visible {
+      display: block;
+    }
+    .portal-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .portal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--rule-light);
+    }
+    .portal-item-meta {
+      min-width: 0;
+    }
+    .portal-item-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.08rem;
+    }
+    .portal-item-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .publish-bar {
+      position: sticky;
+      bottom: 18px;
+      z-index: 50;
+      background-color: rgba(43, 28, 21, 0.95);
+      backdrop-filter: blur(14px);
+      color: var(--cream-50);
+      border-radius: var(--radius-pill);
+      padding: 0.8rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(210, 184, 164, 0.28);
+    }
+    .passphrase-input {
+      background-color: rgba(250, 244, 238, 0.1);
+      color: var(--cream-50);
+      border: 1px solid rgba(250, 244, 238, 0.32);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.1rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      width: 210px;
+    }
+    .passphrase-input::placeholder {
+      color: var(--sand-300);
+    }
+    @media (max-width: 720px) {
+      .portal-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .publish-bar {
+        border-radius: var(--radius-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="portal-shell">
+    <div class="portal-topbar">
+      <div>
+        <span class="eyebrow">Private Studio · Archive by J</span>
+        <h1 class="display-lg" style="margin-top:0.35rem;">Creator Portal</h1>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a href="../index.html" class="btn-outline">View Live Site <span class="btn-arrow">›</span></a>
+        <button type="button" class="btn-outline" id="download-json-btn">Download content.json</button>
+      </div>
+    </div>
+
+    <div class="portal-status" id="portal-status" role="status"></div>
+
+    <div class="portal-tabs" role="tablist">
+      <button type="button" class="country-tab active" data-ptab="podcasts">Podcasts</button>
+      <button type="button" class="country-tab" data-ptab="magazines">Magazines</button>
+      <button type="button" class="country-tab" data-ptab="notes">Journal &amp; Notes</button>
+      <button type="button" class="country-tab" data-ptab="films">YouTube Films</button>
+    </div>
+
+    <!-- ==================== PODCASTS TAB ==================== -->
+    <section class="portal-card" data-ppanel="podcasts">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+        <div>
+          <span class="eyebrow">Conversations with J</span>
+          <h2 class="display-md">Add Podcast Episode</h2>
+        </div>
+        <button type="button" class="btn-primary" id="sync-apple-btn">Auto-Sync Latest from Apple Podcasts</button>
+      </div>
+
+      <form id="form-podcast" class="portal-form-grid">
+        <div class="portal-field is-full">
+          <label for="ep-apple-url">Apple Podcasts Episode Link</label>
+          <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+            <input class="portal-input" style="flex:1;" id="ep-apple-url" type="url" placeholder="https://podcasts.apple.com/ug/podcast/conversations-with-j/id1732992063?i=..." required />
+            <button type="button" class="btn-outline" id="fetch-apple-ep">Auto-Fill from Link</button>
+          </div>
+        </div>
+        <div class="portal-field">
+          <label for="ep-title">Episode Title</label>
+          <input class="portal-input" id="ep-title" type="text" placeholder="e.g., On touring UG | S2E04" required />
+        </div>
+        <div class="portal-field">
+          <label for="ep-code">Season / Code</label>
+          <input class="portal-input" id="ep-code" type="text" placeholder="e.g., S3E05" required />
+        </div>
+        <div class="portal-field">
+          <label for="ep-date">Release Date</label>
+          <input class="portal-input" id="ep-date" type="text" placeholder="e.g., Dec 22, 2026" />
+        </div>
+        <div class="portal-field">
+          <label for="ep-duration">Duration</label>
+          <input class="portal-input" id="ep-duration" type="text" placeholder="e.g., 21:40" />
+        </div>
+        <div class="portal-field is-full">
+          <label for="ep-audio-url">Direct Audio Stream URL (auto-filled from Apple Podcasts)</label>
+          <input class="portal-input" id="ep-audio-url" type="url" placeholder="https://media-streaming.afripods.com/audio/..." required />
+        </div>
+        <div class="portal-field is-full">
+          <label for="ep-desc">Short Description</label>
+          <textarea class="portal-textarea" id="ep-desc" placeholder="What is this conversation about?" required></textarea>
+        </div>
+        <div class="portal-field is-full" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+          <label style="display:flex; align-items:center; gap:0.5rem; font-style:normal;">
+            <input type="checkbox" id="ep-featured" checked /> Show on Home page featured list
+          </label>
+          <button type="submit" class="btn-primary">Add Episode to Queue</button>
+        </div>
+      </form>
+
+      <div class="portal-item-list" id="list-podcasts"></div>
+    </section>
+
+    <!-- ==================== MAGAZINES TAB ==================== -->
+    <section class="portal-card" data-ppanel="magazines" style="display:none;">
+      <span class="eyebrow">Nine Visual Volumes</span>
+      <h2 class="display-md" style="margin-bottom:1.5rem;">Add Magazine Issue</h2>
+
+      <form id="form-magazine" class="portal-form-grid">
+        <div class="portal-field">
+          <label for="mag-title">Issue Title</label>
+          <input class="portal-input" id="mag-title" type="text" placeholder="e.g., Golden Hour at Jinja" required />
+        </div>
+        <div class="portal-field">
+          <label for="mag-location">Location</label>
+          <input class="portal-input" id="mag-location" type="text" placeholder="e.g., Jinja, Uganda" required />
+        </div>
+        <div class="portal-field">
+          <label for="mag-category">Magazine Volume</label>
+          <select class="portal-select" id="mag-category" required>
+            <option value="destinations">Let's go somewhere</option>
+            <option value="sunsets">Before the sun sets</option>
+            <option value="people">Noticing People</option>
+            <option value="architecture">Architecture</option>
+            <option value="landscapes">Landscapes</option>
+            <option value="culture">Culture</option>
+            <option value="the-wild">The Wild</option>
+            <option value="black-and-white">Black &amp; White</option>
+            <option value="quiet-things">The Quiet Things</option>
+          </select>
+        </div>
+        <div class="portal-field">
+          <label for="mag-image">Cover Image Link</label>
+          <input class="portal-input" id="mag-image" type="url" placeholder="https://..." required />
+        </div>
+        <div class="portal-field is-full">
+          <label for="mag-teaser">Short Card Teaser (1 sentence)</label>
+          <input class="portal-input" id="mag-teaser" type="text" placeholder="A brief line shown under the magazine cover..." required />
+        </div>
+        <div class="portal-field is-full">
+          <label for="mag-quote">Pull-Quote</label>
+          <input class="portal-input" id="mag-quote" type="text" placeholder="A memorable line for the magazine spread..." required />
+        </div>
+        <div class="portal-field is-full">
+          <label for="mag-story">Editorial Notes / Story (separate paragraphs with a blank line)</label>
+          <textarea class="portal-textarea" id="mag-story" placeholder="Write the story behind this issue..." required></textarea>
+        </div>
+        <div class="portal-field is-full" style="align-items:flex-end;">
+          <button type="submit" class="btn-primary">Add Magazine Issue</button>
+        </div>
+      </form>
+
+      <div class="portal-item-list" id="list-magazines"></div>
+    </section>
+
+    <!-- ==================== JOURNAL / NOTES TAB ==================== -->
+    <section class="portal-card" data-ppanel="notes" style="display:none;">
+      <span class="eyebrow">Substack &amp; Written Notes</span>
+      <h2 class="display-md" style="margin-bottom:1.5rem;">Add Journal Essay or PDF Note</h2>
+
+      <form id="form-note" class="portal-form-grid">
+        <div class="portal-field is-full">
+          <label for="note-url">Substack or Google Drive Link</label>
+          <input class="portal-input" id="note-url" type="url" placeholder="https://conversationswithj.substack.com/p/..." required />
+        </div>
+        <div class="portal-field">
+          <label for="note-title">Essay / Note Title</label>
+          <input class="portal-input" id="note-title" type="text" placeholder="e.g., On Slowing Down" required />
+        </div>
+        <div class="portal-field">
+          <label for="note-source">Label</label>
+          <input class="portal-input" id="note-source" type="text" value="Substack Essay" required />
+        </div>
+        <div class="portal-field is-full">
+          <label for="note-image">Cover Image URL</label>
+          <input class="portal-input" id="note-image" type="url" placeholder="https://..." required />
+        </div>
+        <div class="portal-field is-full">
+          <label for="note-excerpt">Short Excerpt</label>
+          <textarea class="portal-textarea" id="note-excerpt" placeholder="One or two sentences introducing this piece..." required></textarea>
+        </div>
+        <div class="portal-field is-full" style="align-items:flex-end;">
+          <button type="submit" class="btn-primary">Add Journal Note</button>
+        </div>
+      </form>
+
+      <div class="portal-item-list" id="list-notes"></div>
+    </section>
+
+    <!-- ==================== YOUTUBE FILMS TAB ==================== -->
+    <section class="portal-card" data-ppanel="films" style="display:none;">
+      <span class="eyebrow">Moving Image</span>
+      <h2 class="display-md" style="margin-bottom:1.5rem;">Add YouTube Film</h2>
+
+      <form id="form-film" class="portal-form-grid">
+        <div class="portal-field is-full">
+          <label for="film-url">YouTube Link</label>
+          <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+            <input class="portal-input" style="flex:1;" id="film-url" type="url" placeholder="https://youtu.be/..." required />
+            <button type="button" class="btn-outline" id="fetch-yt-btn">Auto-Fill from YouTube</button>
+          </div>
+        </div>
+        <div class="portal-field">
+          <label for="film-title">Film Title</label>
+          <input class="portal-input" id="film-title" type="text" required />
+        </div>
+        <div class="portal-field">
+          <label for="film-code">Subtitle / Location</label>
+          <input class="portal-input" id="film-code" type="text" placeholder="e.g., Entebbe · Film III" required />
+        </div>
+        <div class="portal-field is-full">
+          <label for="film-desc">Short Description</label>
+          <textarea class="portal-textarea" id="film-desc" required></textarea>
+        </div>
+        <div class="portal-field is-full" style="align-items:flex-end;">
+          <button type="submit" class="btn-primary">Add Film</button>
+        </div>
+      </form>
+
+      <div class="portal-item-list" id="list-films"></div>
+    </section>
+
+    <!-- Sticky Publish Bar -->
+    <div class="publish-bar">
+      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <span class="blink-mark" aria-hidden="true"></span>
+        <span id="unsaved-label" style="font-size:0.94rem;">All changes saved locally. Enter passphrase to publish to live website.</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap;">
+        <input class="passphrase-input" id="portal-passphrase" type="password" placeholder="Secret passphrase..." />
+        <button type="button" class="btn-on-dark" id="publish-live-btn">Publish to Live Site</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script>
+    (function () {
+      let content = null;
+      const VOLUME_MAP = {
+        destinations: "Let's go somewhere",
+        sunsets: "Before the sun sets",
+        people: "Noticing People",
+        architecture: "Architecture",
+        landscapes: "Landscapes",
+        culture: "Culture",
+        "the-wild": "The Wild",
+        "black-and-white": "Black & White",
+        "quiet-things": "The Quiet Things"
+      };
+
+      function showStatus(msg) {
+        const el = document.getElementById("portal-status");
+        el.textContent = msg;
+        el.classList.add("is-visible");
+      }
+
+      function saveLocalDraft() {
+        localStorage.setItem("archive_by_j_portal_draft", JSON.stringify(content));
+        document.getElementById("unsaved-label").textContent =
+          "Preview updated! Click 'Publish to Live Site' to commit to GitHub & Vercel.";
+      }
+
+      function msToMinSec(ms) {
+        const totalSec = Math.round((Number(ms) || 0) / 1000);
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function extractYouTubeId(url) {
+        const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : null;
+      }
+
+      function renderAllLists() {
+        document.getElementById("list-podcasts").innerHTML = content.episodes
+          .map(
+            (ep, idx) => `
+          <div class="portal-item">
+            <div class="portal-item-meta">
+              <div class="portal-item-title">${ep.title}</div>
+              <div class="portal-item-sub">${ep.code} · ${ep.duration} · ${ep.date}</div>
+            </div>
+            <button type="button" class="btn-outline" data-del="episodes:${idx}">Remove</button>
+          </div>
+        `
+          )
+          .join("");
+
+        document.getElementById("list-magazines").innerHTML = content.archiveItems
+          .map(
+            (m, idx) => `
+          <div class="portal-item">
+            <div class="portal-item-meta">
+              <div class="portal-item-title">${m.title}</div>
+              <div class="portal-item-sub">${m.code} · ${m.volume} · ${m.location}</div>
+            </div>
+            <button type="button" class="btn-outline" data-del="archiveItems:${idx}">Remove</button>
+          </div>
+        `
+          )
+          .join("");
+
+        document.getElementById("list-notes").innerHTML = content.notes
+          .map(
+            (n, idx) => `
+          <div class="portal-item">
+            <div class="portal-item-meta">
+              <div class="portal-item-title">${n.title}</div>
+              <div class="portal-item-sub">${n.source}</div>
+            </div>
+            <button type="button" class="btn-outline" data-del="notes:${idx}">Remove</button>
+          </div>
+        `
+          )
+          .join("");
+
+        document.getElementById("list-films").innerHTML = content.films
+          .map(
+            (f, idx) => `
+          <div class="portal-item">
+            <div class="portal-item-meta">
+              <div class="portal-item-title">${f.title}</div>
+              <div class="portal-item-sub">${f.code} · YouTube ID: ${f.id}</div>
+            </div>
+            <button type="button" class="btn-outline" data-del="films:${idx}">Remove</button>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      // Tab switching
+      document.querySelectorAll("[data-ptab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-ptab");
+          document.querySelectorAll("[data-ptab]").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll("[data-ppanel]").forEach((p) => {
+            p.style.display = p.getAttribute("data-ppanel") === target ? "block" : "none";
+          });
+        });
+      });
+
+      // Delete handler
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del]");
+        if (!btn) return;
+        const [key, idxStr] = btn.getAttribute("data-del").split(":");
+        content[key].splice(Number(idxStr), 1);
+        saveLocalDraft();
+        renderAllLists();
+        showStatus("Item removed. Remember to click 'Publish to Live Site' to push to GitHub.");
+      });
+
+      // Auto-fill single Apple Podcasts link
+      document.getElementById("fetch-apple-ep").addEventListener("click", async () => {
+        const url = document.getElementById("ep-apple-url").value.trim();
+        const match = url.match(/[?&]i=(\d+)/);
+        if (!match) {
+          showStatus("Paste an Apple Podcasts episode link containing ?i=EPISODE_ID.");
+          return;
+        }
+        const trackId = Number(match[1]);
+        showStatus("Fetching episode details from Apple Podcasts...");
+        try {
+          const resp = await fetch("https://itunes.apple.com/lookup?id=1732992063&entity=podcastEpisode&limit=50");
+          const data = await resp.json();
+          const ep = (data.results || []).find((r) => r.trackId === trackId);
+          if (!ep) {
+            showStatus("Episode ID not found in feed — you can still type the details manually.");
+            return;
+          }
+          document.getElementById("ep-title").value = ep.trackName || "";
+          document.getElementById("ep-code").value = "New Ep";
+          document.getElementById("ep-date").value = new Date(ep.releaseDate).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+          document.getElementById("ep-duration").value = msToMinSec(ep.trackTimeMillis);
+          document.getElementById("ep-audio-url").value = ep.episodeUrl || "";
+          document.getElementById("ep-desc").value = (ep.description || "").slice(0, 260);
+          showStatus("Episode details auto-filled! Click 'Add Episode to Queue'.");
+        } catch (err) {
+          showStatus("Could not reach Apple Podcasts API right now. You can fill fields manually.");
+        }
+      });
+
+      // One-click Auto-Sync latest Apple Podcasts episodes
+      document.getElementById("sync-apple-btn").addEventListener("click", async () => {
+        showStatus("Checking Apple Podcasts for new episodes of Conversations with J...");
+        try {
+          const resp = await fetch("https://itunes.apple.com/lookup?id=1732992063&entity=podcastEpisode&limit=20");
+          const data = await resp.json();
+          const existingIds = new Set(content.episodes.map((e) => String(e.id)));
+          let added = 0;
+          (data.results || [])
+            .filter((r) => r.wrapperType === "podcastEpisode" && r.episodeUrl)
+            .forEach((ep) => {
+              if (!existingIds.has(String(ep.trackId))) {
+                content.episodes.unshift({
+                  id: String(ep.trackId),
+                  code: "New",
+                  title: ep.trackName,
+                  date: new Date(ep.releaseDate).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric"
+                  }),
+                  duration: msToMinSec(ep.trackTimeMillis),
+                  description: (ep.description || "").slice(0, 260),
+                  audioUrl: ep.episodeUrl,
+                  appleUrl: `https://podcasts.apple.com/ug/podcast/conversations-with-j/id1732992063?i=${ep.trackId}`,
+                  featured: true
+                });
+                added++;
+              }
+            });
+          if (added > 0) {
+            saveLocalDraft();
+            renderAllLists();
+            showStatus(`Synced ${added} new episode(s)! Click 'Publish to Live Site' to make them public.`);
+          } else {
+            showStatus("Your podcast list is already up to date with Apple Podcasts.");
+          }
+        } catch (err) {
+          showStatus("Auto-sync failed: " + err.message);
+        }
+      });
+
+      // Submit Podcast form
+      document.getElementById("form-podcast").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = document.getElementById("ep-apple-url").value.trim();
+        const idMatch = url.match(/[?&]i=(\d+)/);
+        content.episodes.unshift({
+          id: idMatch ? idMatch[1] : String(Date.now()),
+          code: document.getElementById("ep-code").value.trim(),
+          title: document.getElementById("ep-title").value.trim(),
+          date: document.getElementById("ep-date").value.trim() || "New",
+          duration: document.getElementById("ep-duration").value.trim() || "20:00",
+          description: document.getElementById("ep-desc").value.trim(),
+          audioUrl: document.getElementById("ep-audio-url").value.trim(),
+          appleUrl: url,
+          featured: document.getElementById("ep-featured").checked
+        });
+        e.target.reset();
+        saveLocalDraft();
+        renderAllLists();
+        showStatus("Podcast episode added! Click 'Publish to Live Site' to push to GitHub.");
+      });
+
+      // Submit Magazine form
+      document.getElementById("form-magazine").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cat = document.getElementById("mag-category").value;
+        const issueNum = String(content.archiveItems.length + 1).padStart(2, "0");
+        const storyParas = document
+          .getElementById("mag-story")
+          .value.split(/\n\s*\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        content.archiveItems.unshift({
+          code: `Issue No. ${issueNum}`,
+          volume: VOLUME_MAP[cat] || cat,
+          title: document.getElementById("mag-title").value.trim(),
+          location: document.getElementById("mag-location").value.trim(),
+          category: cat,
+          wide: false,
+          image: document.getElementById("mag-image").value.trim(),
+          teaser: document.getElementById("mag-teaser").value.trim(),
+          quote: document.getElementById("mag-quote").value.trim(),
+          story: storyParas.length ? storyParas : [document.getElementById("mag-teaser").value.trim()]
+        });
+        e.target.reset();
+        saveLocalDraft();
+        renderAllLists();
+        showStatus("Magazine issue added! Click 'Publish to Live Site' to push to GitHub.");
+      });
+
+      // Submit Journal Note form
+      document.getElementById("form-note").addEventListener("submit", (e) => {
+        e.preventDefault();
+        content.notes.unshift({
+          id: "note-" + Date.now(),
+          source: document.getElementById("note-source").value.trim(),
+          title: document.getElementById("note-title").value.trim(),
+          excerpt: document.getElementById("note-excerpt").value.trim(),
+          image: document.getElementById("note-image").value.trim(),
+          url: document.getElementById("note-url").value.trim(),
+          type: "external"
+        });
+        e.target.reset();
+        saveLocalDraft();
+        renderAllLists();
+        showStatus("Journal note added! Click 'Publish to Live Site' to push to GitHub.");
+      });
+
+      // Auto-fill YouTube Film
+      document.getElementById("fetch-yt-btn").addEventListener("click", async () => {
+        const url = document.getElementById("film-url").value.trim();
+        const ytId = extractYouTubeId(url);
+        if (!ytId) {
+          showStatus("Please paste a valid YouTube link.");
+          return;
+        }
+        try {
+          const resp = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${ytId}&format=json`);
+          const data = await resp.json();
+          document.getElementById("film-title").value = data.title || "";
+          document.getElementById("film-code").value = "YouTube Film";
+          showStatus("YouTube title fetched! Add a short description and click 'Add Film'.");
+        } catch (_) {
+          showStatus("YouTube ID detected (" + ytId + "). Enter title & description below.");
+        }
+      });
+
+      // Submit Film form
+      document.getElementById("form-film").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = document.getElementById("film-url").value.trim();
+        const ytId = extractYouTubeId(url);
+        if (!ytId) {
+          showStatus("Invalid YouTube link.");
+          return;
+        }
+        content.films.unshift({
+          id: ytId,
+          code: document.getElementById("film-code").value.trim(),
+          location: "Uganda",
+          title: document.getElementById("film-title").value.trim(),
+          description: document.getElementById("film-desc").value.trim(),
+          thumbnail: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+          url
+        });
+        e.target.reset();
+        saveLocalDraft();
+        renderAllLists();
+        showStatus("Film added! Click 'Publish to Live Site' to push to GitHub.");
+      });
+
+      // Download backup content.json
+      document.getElementById("download-json-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(content, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "content.json";
+        a.click();
+      });
+
+      // Publish to GitHub via Vercel /api/publish
+      document.getElementById("publish-live-btn").addEventListener("click", async () => {
+        const passphrase = document.getElementById("portal-passphrase").value.trim();
+        if (!passphrase) {
+          showStatus("Enter your secret portal passphrase first.");
+          return;
+        }
+        showStatus("Publishing to GitHub & triggering Vercel deploy...");
+        try {
+          const resp = await fetch("/api/publish", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              passphrase,
+              content,
+              message: "portal: publish updates from Archive by J portal"
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            showStatus("Publish error: " + (data.error || resp.statusText));
+            return;
+          }
+          localStorage.removeItem("archive_by_j_portal_draft");
+          document.getElementById("unsaved-label").textContent =
+            "Published to GitHub! Live site updates in ~15 seconds.";
+          showStatus("Published successfully to GitHub! Vercel is updating the live website right now.");
+        } catch (err) {
+          showStatus(
+            "Local preview saved! (Note: Live GitHub publishing activates once deployed to Vercel with environment variables set.)"
+          );
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        content = JSON.parse(JSON.stringify(await window.ARCHIVE_READY));
+        renderAllLists();
+      });
+    })();
+  </script>
+</body>
+</html>
