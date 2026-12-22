@@ -165,16 +165,56 @@
     }
   ],
   "archiveCategories": [
-    { "id": "all", "num": "00", "label": "All Issues" },
-    { "id": "destinations", "num": "01", "label": "Let's go somewhere" },
-    { "id": "sunsets", "num": "02", "label": "Before the sun sets" },
-    { "id": "people", "num": "03", "label": "Noticing People" },
-    { "id": "architecture", "num": "04", "label": "Architecture" },
-    { "id": "landscapes", "num": "05", "label": "Landscapes" },
-    { "id": "culture", "num": "06", "label": "Culture" },
-    { "id": "the-wild", "num": "07", "label": "The Wild" },
-    { "id": "black-and-white", "num": "08", "label": "Black & White" },
-    { "id": "quiet-things", "num": "09", "label": "The Quiet Things" }
+    {
+      "id": "all",
+      "num": "00",
+      "label": "All Issues"
+    },
+    {
+      "id": "destinations",
+      "num": "01",
+      "label": "Let's go somewhere"
+    },
+    {
+      "id": "sunsets",
+      "num": "02",
+      "label": "Before the sun sets"
+    },
+    {
+      "id": "people",
+      "num": "03",
+      "label": "Noticing People"
+    },
+    {
+      "id": "architecture",
+      "num": "04",
+      "label": "Architecture"
+    },
+    {
+      "id": "landscapes",
+      "num": "05",
+      "label": "Landscapes"
+    },
+    {
+      "id": "culture",
+      "num": "06",
+      "label": "Culture"
+    },
+    {
+      "id": "the-wild",
+      "num": "07",
+      "label": "The Wild"
+    },
+    {
+      "id": "black-and-white",
+      "num": "08",
+      "label": "Black & White"
+    },
+    {
+      "id": "quiet-things",
+      "num": "09",
+      "label": "The Quiet Things"
+    }
   ],
   "archiveItems": [
     {
